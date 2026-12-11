@@ -39,7 +39,7 @@ Publishes an npm package to GitHub Packages under the `@frmscoe` scope. Determin
 ### `build-and-publish`
 
 1. `actions/checkout@v4` - with `GH_TOKEN_LIB` token
-2. `actions/setup-node@v4` - Node 20, registry `https://npm.pkg.github.com/`, scope `@frmscoe`
+2. `actions/setup-node@v4` - Node from `inputs.node_version \|\| vars.NODE_VERSION \|\| '24'`, registry `https://npm.pkg.github.com/`, scope `@frmscoe`
 3. Set up npm authentication (writes `_authToken` to `.npmrc`)
 4. `npm ci`
 5. `npm run build`
