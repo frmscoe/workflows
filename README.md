@@ -43,7 +43,7 @@ tazama-lf/workflows  →  (manual PR)  →  frmscoe/workflows  →  (auto sync o
 | Sync targets | 33 frmscoe rule repos | 26 tazama-lf repos |
 | Sync segmentation | None - all repos receive the same file set | `SPECIFIC_REPOS` / `PUBLISH_REPOS` / `RULE_REPOS` groups |
 | Missing workflows | `dockerfile-linter.yml`, `dockerhub-image-build.yml`, `dockerhub-image-build-rc.yml` | All canonical files present |
-| Node.js CI | `node-ci.yml` uses `NPM_SCOPE: @frmscoe`; stub calls `frmscoe/workflows/node-ci.yml@dev` | `node-ci.yml` uses `NPM_SCOPE: @tazama-lf`; stub calls `tazama-lf/workflows/node-ci.yml@dev` |
+| Node.js CI | `node-ci.yml` uses `NPM_SCOPE: @frmscoe`; stub calls `frmscoe/workflows/node-ci.yml@dev`. Version is org variable `NODE_VERSION`, then 24 | `node-ci.yml` uses `NPM_SCOPE: @tazama-lf`; stub calls `tazama-lf/workflows/node-ci.yml@dev`. Same version source |
 
 ---
 
@@ -122,6 +122,8 @@ Individual workflow documentation is in [`workflow-docs/`](workflow-docs/). For 
 ---
 
 ## Updating this repo
+
+Node.js version for CI, rule images, publish, and release-train comes from the frmscoe organization variable `NODE_VERSION`, then `24`. Set that variable here when tazama-lf changes theirs. `scripts/check-node-version.py` fails this repo if a `setup-node` step pins a version or a `node_version` input has a default. Rule caller stamps pass `node_version` through to `package-rule.yml@v1`, so that tag does not need to move.
 
 To apply a workflow change from `tazama-lf/workflows`:
 

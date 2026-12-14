@@ -115,6 +115,10 @@ jobs:
 
           # Capture the workspace root so we can reference config-templates/ after cd-ing into each repo
           WORKFLOWS_ROOT="${GITHUB_WORKSPACE}"
+          # OPEN is "{{". Joined below so stamped callers keep the org-variable expression
+          # instead of this sync run baking in the current NODE_VERSION value.
+          OPEN="${{ '{{' }}"
+          NODE_EXPR='$'"${OPEN} vars.NODE_VERSION || '24' }}"
 
           # Helper: check membership in a newline-delimited list
           in_list() { echo "$2" | grep -Fxq "$1"; }
@@ -134,6 +138,7 @@ jobs:
           rm -f temp-workflows/release-train.yml
           rm -f temp-workflows/release-orchestrator.yml
           rm -f temp-workflows/mirror-fleet.yml      # central-only: mirrors the fleet to tazama-rules read-only org
+          rm -f temp-workflows/node-version-check.yml  # Canonical-only: fails this repo when setup-node pins a Node version
           # Private frmscoe rule repos: no dedicated Code Security scanning.
           # SARIF uploads (njsscan / Scorecard) stay on public tazama-lf rule-901/902.
           # See README "Decision: no dedicated Code Security scanning on private frmscoe rule repos".
@@ -200,6 +205,7 @@ jobs:
               '    with:' \
               "      rule_number: \"${RULE_NUM}\"" \
               '      rule_org: "frmscoe"' \
+              "      node_version: ${NODE_EXPR}" \
               '    secrets: inherit' \
               > "$repo/.github/workflows/package-rule-rc.yml"
             # Stable caller stub
@@ -217,6 +223,7 @@ jobs:
               '    with:' \
               "      rule_number: \"${RULE_NUM}\"" \
               '      rule_org: "frmscoe"' \
+              "      node_version: ${NODE_EXPR}" \
               '    secrets: inherit' \
               > "$repo/.github/workflows/package-rule.yml"
             echo "Stamped caller stubs for rule-${RULE_NUM} (frmscoe)"
